@@ -19,6 +19,11 @@ public class ClienteController {
         return clienteRepository.findAll();
     }
 
+    @GetMapping("/{id}")
+    public Cliente buscarPorId(@PathVariable Long id) {
+        return clienteRepository.findById(id).orElse(null);
+    }
+
     @PostMapping
     public Cliente criar(@RequestBody Cliente cliente) {
         return clienteRepository.save(cliente);
