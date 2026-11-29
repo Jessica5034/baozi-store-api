@@ -19,6 +19,11 @@ public class PedidoController {
         return pedidoRepository.findAll();
     }
 
+    @GetMapping("/{id}")
+    public Pedido buscarPorId(@PathVariable Long id) {
+        return pedidoRepository.findById(id).orElse(null);
+    }
+
     @PostMapping
     public Pedido criar(@RequestBody Pedido pedido) {
         return pedidoRepository.save(pedido);
@@ -39,3 +44,4 @@ public class PedidoController {
         pedidoRepository.deleteById(id);
     }
 }
+  
