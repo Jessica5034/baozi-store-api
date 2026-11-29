@@ -19,6 +19,11 @@ public class ProdutoController {
         return produtoRepository.findAll();
     }
 
+    @GetMapping("/{id}")
+    public Produto buscarPorId(@PathVariable Long id) {
+        return produtoRepository.findById(id).orElse(null);
+    }
+
     @PostMapping
     public Produto criar(@RequestBody Produto produto) {
         return produtoRepository.save(produto);
